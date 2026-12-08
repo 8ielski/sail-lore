@@ -210,7 +210,7 @@ export function NoteOverlay() {
         type="button"
         aria-label="Close note"
         onClick={close}
-        className={`absolute inset-0 bg-black/60 backdrop-blur-[2px] transition-opacity duration-300 ${
+        className={`absolute inset-0 bg-ink/60 backdrop-blur-[2px] transition-opacity duration-300 ${
           entered ? "opacity-100" : "opacity-0"
         }`}
       />
@@ -257,7 +257,7 @@ export function NoteInPlace() {
   return (
     <div ref={ref} className="scroll-mt-[110px]">
       <article
-        className={`mt-10 rounded-[16px] border border-ink/10 bg-black/[0.02] p-5 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] md:p-10 ${
+        className={`mt-10 rounded-[16px] border border-ink/10 bg-ink/[0.02] p-5 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] md:p-10 ${
           entered ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
         }`}
       >

@@ -72,9 +72,9 @@ export function HeroSea({ className = "" }: { className?: string }) {
     <svg viewBox="0 0 1512 863" preserveAspectRatio="xMidYMid slice" className={className} aria-hidden focusable="false">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#0d1720" />
-          <stop offset="55%" stopColor="#0a121a" />
-          <stop offset="100%" stopColor="#04080c" />
+          <stop offset="0%" stopColor="var(--color-ink)" />
+          <stop offset="55%" stopColor="var(--color-ink)" />
+          <stop offset="100%" stopColor="var(--color-ink)" />
         </linearGradient>
         <radialGradient id="glow" cx="0.74" cy="0.6" r="0.5">
           <stop offset="0%" stopColor="#ffffff" stopOpacity="0.20" />
@@ -115,7 +115,7 @@ export function HeroSea({ className = "" }: { className?: string }) {
       </g>
 
       {/* water */}
-      <rect y="600" width="1512" height="263" fill="#03070a" fillOpacity="0.55" />
+      <rect y="600" width="1512" height="263" fill="var(--color-ink)" fillOpacity="0.55" />
       <g stroke="#ffffff" strokeOpacity="0.07" strokeWidth="1">
         <line x1="0" y1="646" x2="1512" y2="646" />
         <line x1="0" y1="694" x2="1512" y2="694" />

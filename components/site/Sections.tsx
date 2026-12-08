@@ -84,7 +84,7 @@ export function Header() {
           width: `calc(100% - ${96 - p * 96 * 0.72}px)`,
           maxWidth: p > 0.5 ? 620 : 1416,
           borderRadius: 12,
-          background: `rgba(7,13,18,${p * 0.92})`,
+          background: `rgba(16,30,50,${p * 0.92})`,
           backdropFilter: p > 0.1 ? "blur(12px)" : "none",
           marginTop: p * 14,
           height: p > 0.5 ? 48 : 82,
@@ -550,7 +550,7 @@ export function Connect() {
   return (
     <section id="contact" className="relative m-2 h-[117svh] overflow-hidden rounded-[12px]">
       <HeroSea className="absolute inset-0 size-full object-cover" />
-      <div className="absolute inset-0 bg-black/45" />
+      <div className="absolute inset-0 bg-ink/45" />
       <div className="relative flex h-full flex-col justify-end p-5 md:p-12">
         <span className="sl-mono mb-8 text-paper/60">{CONTACT.services.join("  |  ")}</span>
         <h2 className="sl-h2 max-w-[14ch] text-paper">{CONTACT.heading}</h2>

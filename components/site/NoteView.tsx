@@ -38,7 +38,7 @@ function NoteHead({ note, tone, display = false }: { note: Note; tone: Tone; dis
       {/* The title's device, stated twice — once wrong. Grey is what you feel,
           ink is what is: the same encoding the wind diagram uses, so the two
           read as one system rather than two decorations. */}
-      <dl className={`mt-7 max-w-[64ch] border-t ${tone === "dark" ? "border-paper/15" : "border-black/10"} pt-5`}>
+      <dl className={`mt-7 max-w-[64ch] border-t ${tone === "dark" ? "border-paper/15" : "border-ink/10"} pt-5`}>
         <div className="flex gap-5 py-1.5">
           <dt className={`sl-mono w-[76px] shrink-0 pt-[5px] ${muted}`}>Apparent</dt>
           <dd className={`text-[17px] leading-[1.45] ${body}`}>{note.stamp.apparent}</dd>
@@ -55,7 +55,7 @@ function NoteHead({ note, tone, display = false }: { note: Note; tone: Tone; dis
 /** Shared body: paragraphs, optional pull quote, optional table, source link. */
 function NoteBody({ note, tone }: { note: Note; tone: Tone }) {
   const dark = tone === "dark";
-  const rule = dark ? "border-paper/15" : "border-black/10";
+  const rule = dark ? "border-paper/15" : "border-ink/10";
   return (
     <div className={`mt-10 border-t ${rule} pt-8`}>
       <div className={`space-y-5 ${dark ? "text-paper/85" : "text-ink"}`}>
@@ -225,7 +225,7 @@ export function NoteOverlay() {
               }`
         }`}
       >
-        <div className="flex shrink-0 justify-end border-b border-black/10 px-5 py-3 md:px-8">
+        <div className="flex shrink-0 justify-end border-b border-ink/10 px-5 py-3 md:px-8">
           <NoteNav tone="light" onClose={close} onStep={step} />
         </div>
         <article className="sl-rail overflow-y-auto px-5 py-8 md:px-8">
@@ -257,7 +257,7 @@ export function NoteInPlace() {
   return (
     <div ref={ref} className="scroll-mt-[110px]">
       <article
-        className={`mt-10 rounded-[16px] border border-black/10 bg-black/[0.02] p-5 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] md:p-10 ${
+        className={`mt-10 rounded-[16px] border border-ink/10 bg-black/[0.02] p-5 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] md:p-10 ${
           entered ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
         }`}
       >

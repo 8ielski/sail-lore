@@ -63,12 +63,12 @@ export function WindVector({ speed, className = "" }: { speed: number; className
           <path d="M0 0 L9 4.5 L0 9 z" fill="#757575" />
         </marker>
         <marker id="wv-app" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="8.5" refY="5.5" orient="auto">
-          <path d="M0 0 L11 5.5 L0 11 z" fill="#000000" />
+          <path d="M0 0 L11 5.5 L0 11 z" fill="var(--color-ink)" />
         </marker>
       </defs>
 
       {/* heading */}
-      <line x1={C.x} y1={C.y - 45} x2={C.x} y2="150" stroke="#000000" strokeOpacity="0.18" strokeDasharray="3 6" />
+      <line x1={C.x} y1={C.y - 45} x2={C.x} y2="150" stroke="var(--color-ink)" strokeOpacity="0.18" strokeDasharray="3 6" />
       <text x={C.x} y="138" textAnchor="middle" className="wv-label" fill="#757575">heading</text>
 
       {/* hull */}
@@ -76,7 +76,7 @@ export function WindVector({ speed, className = "" }: { speed: number; className
         d={`M${C.x} ${C.y - 42} C ${C.x + 13} ${C.y - 20}, ${C.x + 15} ${C.y + 12}, ${C.x + 11} ${C.y + 40}
             L ${C.x - 11} ${C.y + 40} C ${C.x - 15} ${C.y + 12}, ${C.x - 13} ${C.y - 20}, ${C.x} ${C.y - 42} Z`}
         fill="#ffffff"
-        stroke="#000000"
+        stroke="var(--color-ink)"
         strokeOpacity="0.35"
         strokeWidth="1.5"
       />
@@ -88,7 +88,7 @@ export function WindVector({ speed, className = "" }: { speed: number; className
       {/* the wind you make — the vertical leg IS boat speed */}
       <line
         x1={TP.x} y1={TP.y} x2={AP.x} y2={AP.y}
-        stroke="#000000" strokeOpacity="0.25" strokeWidth="1.5" strokeDasharray="4 5"
+        stroke="var(--color-ink)" strokeOpacity="0.25" strokeWidth="1.5" strokeDasharray="4 5"
         opacity={moving ? 1 : 0}
       />
       <text
@@ -99,11 +99,11 @@ export function WindVector({ speed, className = "" }: { speed: number; className
       </text>
 
       {/* apparent — what you actually feel */}
-      <line x1={AP.x} y1={AP.y} x2={appHead.x} y2={appHead.y} stroke="#000000" strokeWidth="3" markerEnd="url(#wv-app)" />
-      <text x={AP.x + 12} y={AP.y + 5} className="wv-label" fill="#000000" opacity={moving ? 1 : 0}>
+      <line x1={AP.x} y1={AP.y} x2={appHead.x} y2={appHead.y} stroke="var(--color-ink)" strokeWidth="3" markerEnd="url(#wv-app)" />
+      <text x={AP.x + 12} y={AP.y + 5} className="wv-label" fill="var(--color-ink)" opacity={moving ? 1 : 0}>
         apparent
       </text>
-      <text x={TP.x + 12} y={TP.y + 5} className="wv-label" fill="#000000" opacity={moving ? 0 : 1}>
+      <text x={TP.x + 12} y={TP.y + 5} className="wv-label" fill="var(--color-ink)" opacity={moving ? 0 : 1}>
         apparent = true
       </text>
     </svg>

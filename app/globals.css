@@ -4,11 +4,11 @@
    Type + tokens ADAPTED FROM wolverine-sandbox (measured live at 1512x863).
    The brutal display setting is the template's whole character and is kept
    verbatim: weight 700, line-height 0.79, tracking -0.05em, hero at 168px.
-   Palette stays the original pure mono; "abyss" is the only addition, used
+   Palette uses navy ink for this preview; "abyss" is the only addition, used
    for the hero ground where Wolverine ran video.
    ───────────────────────────────────────────────────────────────────────── */
 @theme {
-  --color-ink: #000000;
+  --color-ink: #101E32;
   --color-paper: #ffffff;
   --color-grey: #757575;
   --color-abyss: #070d12;
@@ -18,7 +18,7 @@
 :root { color-scheme: light; }
 body {
   background: #fff;
-  color: #000;
+  color: var(--color-ink);
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;

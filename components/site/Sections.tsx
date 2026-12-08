@@ -211,7 +211,7 @@ export function Intro() {
                 key={w.label}
                 href={w.href}
                 {...(w.external ? { target: "_blank", rel: "noreferrer" } : {})}
-                className="group border-t border-black/10 py-3 outline-none"
+                className="group border-t border-ink/10 py-3 outline-none"
               >
                 <dt className="flex items-baseline gap-1.5 text-[15px] font-bold text-ink underline-offset-4 group-hover:underline group-focus-visible:underline">
                   <NotesLabel text={w.label} />
@@ -289,7 +289,7 @@ export function LoreDefinition() {
             <span className="italic">{LORE.pos}</span>
           </p>
         </div>
-        <div className="mt-7 border-t border-black/10 pt-7 md:mt-9 md:pt-9">
+        <div className="mt-7 border-t border-ink/10 pt-7 md:mt-9 md:pt-9">
           <ol className="space-y-5">
             {[...LORE.senses, LORE.display.join(" ")].map((sense, i) => (
               <li key={sense} className="flex gap-4 text-[clamp(19px,2vw,24px)] leading-[1.5] text-ink md:gap-6">
@@ -326,7 +326,7 @@ export function LoreDefinition() {
 export function ApparentWind() {
   const { ref, p } = useSectionProgress<HTMLElement>();
   const r = windReadout(p * WIND.MAX_BOAT);
-  const row = "flex items-baseline justify-between gap-6 border-b border-black/10 py-2.5";
+  const row = "flex items-baseline justify-between gap-6 border-b border-ink/10 py-2.5";
 
   return (
     <section ref={ref} className="relative h-[200svh]">
@@ -413,7 +413,7 @@ export function SeriesCard() {
 export function Audience() {
   const { ref, hidden } = useReveal<HTMLDivElement>(0.2);
   return (
-    <section id="series-background" className="border-t border-black/10 px-5 py-[7vh] md:px-12">
+    <section id="series-background" className="border-t border-ink/10 px-5 py-[7vh] md:px-12">
       <div ref={ref} data-hidden={hidden} className="sl-reveal mx-auto grid max-w-[1416px] gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16">
         <div>
           <h2 className="sl-h33 max-w-[698px] text-ink">
@@ -422,13 +422,13 @@ export function Audience() {
           </h2>
           <p className="mt-6 max-w-[55ch] text-[clamp(19px,2vw,24px)] leading-[1.5] text-ink">{SERIES.audience[0]}</p>
         </div>
-        <aside aria-labelledby="cross-fertilization-heading" className="border-t border-black/10 pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+        <aside aria-labelledby="cross-fertilization-heading" className="border-t border-ink/10 pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
           <h3 id="cross-fertilization-heading" className="text-[20px] font-bold tracking-[-0.02em] text-ink"><NotesLabel text="How the notes take shape" /></h3>
           <div className="mt-4 space-y-4 text-[15px] leading-[1.6] text-grey">
             <p>{SERIES.about[2]}</p>
             {SERIES.audience.slice(1).map((t) => <p key={t.slice(0, 24)}>{t}</p>)}
           </div>
-          <ul className="mt-6 space-y-4 border-t border-black/10 pt-5">
+          <ul className="mt-6 space-y-4 border-t border-ink/10 pt-5">
             {SERIES.siblings.map((s) => (
               <li key={s.name}>
                 <a href={s.href} target="_blank" rel="noreferrer" className="text-[15px] text-ink underline underline-offset-4">
@@ -514,7 +514,7 @@ export function NotesIndex() {
         )}
       </div>
       <p className="mt-4 text-[15px] text-grey">By {SITE.author}</p>
-      <dl className="mt-6 grid grid-cols-2 gap-6 border-y border-black/10 py-5 lg:grid-cols-4">
+      <dl className="mt-6 grid grid-cols-2 gap-6 border-y border-ink/10 py-5 lg:grid-cols-4">
         {cells.map(([label, value]) => (
           <div key={label}>
             <dt className="sl-mono text-grey">{label}</dt>

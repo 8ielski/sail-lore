@@ -123,7 +123,7 @@ function NoteBody({ note, tone }: { note: Note; tone: Tone }) {
         rel="noreferrer"
         className={`sl-mono mt-10 inline-flex items-center gap-2 underline underline-offset-4 ${dark ? "text-paper/70" : "text-grey"}`}
       >
-        Read on sail-lore.com <span aria-hidden>↗</span>
+        Original version on Notion <span aria-hidden>↗</span>
       </a>
     </div>
   );

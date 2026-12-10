@@ -5,6 +5,7 @@ import { NOTES, type Note } from "@/lib/content";
 import { useNotesUI, useOverlayBehaviour } from "@/lib/notes-ui";
 import { usePrefs } from "@/lib/prefs";
 import { SailGlyph } from "./Sail";
+import { SiteFooter } from "./SiteFooter";
 
 /* ─────────────────────────────────────────────────────────────────────────
    Four presentation treatments over ONE body renderer.
@@ -61,7 +62,7 @@ function NoteBody({ note, tone }: { note: Note; tone: Tone }) {
       {note.figure && (
         <figure className="mb-8 max-w-[42rem]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={note.figure.src} alt={note.figure.alt} width={900} height={676}
+          <img src={note.figure.src} alt={note.figure.alt} width={note.figure.width ?? 900} height={note.figure.height ?? 676}
                className="h-auto w-full rounded-[12px] bg-paper" />
           <figcaption className={`mt-3 text-[14px] leading-[1.5] ${dark ? "text-paper/70" : "text-grey"}`}>
             {note.figure.caption}
@@ -69,9 +70,23 @@ function NoteBody({ note, tone }: { note: Note; tone: Tone }) {
         </figure>
       )}
       <div className={`space-y-5 ${dark ? "text-paper/85" : "text-ink"}`}>
-        {note.body.map((t, i) => (
-          <p key={i} className="max-w-[68ch] text-[17px] leading-[1.62]">{t}</p>
-        ))}
+        {note.body.map((block, index) => {
+          if (typeof block === "string") {
+            return <p key={index} className="max-w-[68ch] text-[17px] leading-[1.62]">{block}</p>;
+          }
+          if ("equation" in block) {
+            return (
+              <div key={index} className={`my-9 max-w-[68ch] rounded-lg px-4 py-5 text-center font-serif text-xl italic sm:text-2xl ${dark ? "bg-paper/10" : "bg-ink/[0.05]"}`}>
+                {block.equation}
+              </div>
+            );
+          }
+          return (
+            <ol key={index} className="max-w-[68ch] list-decimal space-y-2 pl-6 text-[17px] leading-[1.62]">
+              {block.points.map((point) => <li key={point}>{point}</li>)}
+            </ol>
+          );
+        })}
       </div>
 
       {note.quote && (
@@ -117,14 +132,23 @@ function NoteBody({ note, tone }: { note: Note; tone: Tone }) {
         </div>
       )}
 
-      <a
-        href={note.source}
-        target="_blank"
-        rel="noreferrer"
-        className={`sl-mono mt-10 inline-flex items-center gap-2 underline underline-offset-4 ${dark ? "text-paper/70" : "text-grey"}`}
-      >
-        Original version on Notion <span aria-hidden>↗</span>
-      </a>
+      {(note.relatedLinks || note.source) && (
+        <ul className={`mt-9 space-y-3 text-[15px] ${dark ? "text-paper/70" : "text-grey"}`}>
+          {note.relatedLinks?.map(({ href, label }) => (
+            <li key={href}>
+              <a href={href} className="underline underline-offset-4">{label} <span aria-hidden>↗</span></a>
+            </li>
+          ))}
+          {note.source && (
+            <li>
+              <a href={note.source} className="underline underline-offset-4">
+                {note.sourceLabel ?? "Original version on Notion"} <span aria-hidden>↗</span>
+              </a>
+            </li>
+          )}
+        </ul>
+      )}
+      <SiteFooter dark={dark} className="mt-10" />
     </div>
   );
 }

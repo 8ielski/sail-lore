@@ -1,6 +1,7 @@
 import {
   Header, Hero, Intro, LoreDefinition, ApparentWind, SeriesCard, Audience, NotesIndex, Connect,
 } from "@/components/site/Sections";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { NoteOverlay } from "@/components/site/NoteView";
 import { PrefsProvider, TreatmentSwitch } from "@/lib/prefs";
 import { NotesUIProvider } from "@/lib/notes-ui";
@@ -26,12 +27,7 @@ export function Shell({ initialNoteId = null }: { initialNoteId?: string | null 
           <Audience />
           <Connect />
         </main>
-        <footer className="flex flex-wrap items-center justify-between gap-3 px-5 py-7 text-[14px] text-grey md:px-12">
-          <p>© {new Date().getUTCFullYear()} Stefan Bielski</p>
-          <a href="https://biel.ski/" className="text-ink underline underline-offset-4 hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
-            biel.ski <span aria-hidden="true">↗</span>
-          </a>
-        </footer>
+        <SiteFooter className="mx-5 md:mx-12" />
         <NoteOverlay />
       </NotesUIProvider>
     </PrefsProvider>

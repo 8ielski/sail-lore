@@ -241,6 +241,7 @@ const SCATTER = [
 ];
 
 export function LoreDefinition() {
+  const { open } = useNotesUI();
   const p = useScrollRange(900, 2500);
   const { ref, hidden } = useReveal<HTMLDivElement>(0.1);
 
@@ -305,7 +306,11 @@ export function LoreDefinition() {
 
           {/* His own link, dropped in the first pass. Without it the section
               defines the word the site is named after and then dead-ends. */}
-          <a href={LORE.more.href} target="_blank" rel="noreferrer"
+          <a href={LORE.more.href} onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            open("lore-x-4");
+          }}
              className="mt-8 inline-flex items-baseline gap-2 text-[15px] text-ink underline underline-offset-4">
             {LORE.more.label} <span className="text-grey">— {LORE.more.note}</span> <span aria-hidden className="text-[11px]">↗</span>
           </a>

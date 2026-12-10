@@ -42,3 +42,5 @@ To undo a published edit, ask Codex to revert its commit. This creates a new che
 Notion content is separate: changes to Notion do not automatically update this website, and changes here do not update the linked Notion pages. A CMS-style editing interface is still deferred.
 
 Article graphics: Happiness Equation uses an SVG file in `public/media/notes/`. Their `image` fields supply card thumbnails; `figure` supplies the article image, accessible description, and caption. The simplified browser-tab icon is `app/icon.svg`.
+
+Preview note restoration: `SiteFooter.tsx` supplies the shared homepage/article footer. Article `body` entries may be plain paragraphs, `{ equation: "..." }` blocks, or `{ points: ["..."] }` lists. `relatedLinks` supplies original references; `sourceLabel` optionally clarifies the Notion fallback. The Happiness Equation SVG remains a card thumbnail while the article displays the expanded equations as text.

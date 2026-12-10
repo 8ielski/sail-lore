@@ -109,7 +109,7 @@ export const LORE = {
   more: {
     label: "More Lore",
     note: "four kinds of knowing",
-    href: "https://bielski.notion.site/Lore-x-4-e448236a3a394e30956da034c0742073",
+    href: "/notes/lore-x-4/",
   },
 } as const;
 
@@ -164,7 +164,7 @@ export type Note = {
   id: string;
   /** e.g. "/media/notes/canvas.jpg" — falls back to the drawn sail when empty. */
   image?: string;
-  figure?: { src: string; alt: string; caption: string };
+  figure?: { src: string; alt: string; caption: string; width?: number; height?: number };
   /** The front door. Exactly one note should carry this; the hero card uses it. */
   featured?: boolean;
   /**
@@ -180,11 +180,13 @@ export type Note = {
   title: string;
   dek: string;
   domains: string[];
-  body: string[];
+  body: (string | { equation: string } | { points: string[] })[];
   quote?: { text: string; who: string };
   table?: { head: string[]; rows: string[][] };
   draft?: boolean;
-  source: string;
+  source?: string;
+  sourceLabel?: string;
+  relatedLinks?: { label: string; href: string }[];
 };
 
 export const NOTES: Note[] = [
@@ -251,11 +253,6 @@ export const NOTES: Note[] = [
   {
     id: "happiness-equation",
     image: "/media/notes/happiness-equation.svg",
-    figure: {
-      src: "/media/notes/happiness-equation.svg",
-      alt: "Happiness equals self-realization divided by consumption.",
-      caption: "The simplest formulation discussed in this note: H = S / C.",
-    },
     glyph: "🧭",
     title: "Happiness Equation",
     dek: "Arne Naess divided self-realization by consumption. Comfort can be bought, happiness borrowed — fulfillment must be built.",
@@ -265,15 +262,33 @@ export const NOTES: Note[] = [
     },
     domains: ["Philosophy", "Friluftsliv"],
     source: "https://bielski.notion.site/Happiness-Equation-5481fb6668874533b19a2182f0250c48",
+    sourceLabel: "Original version and PDF reference on Notion",
     body: [
       "It’s International Happiness Day (20th March)—I just learned. And if there’s anything harder than pursuing happiness, it’s merely defining it. So, it’s worth honoring those who pursue a definition of happiness—especially when sailing epitomizes that definition.",
       "The Norwegian philosopher Arne Naess proposed a simple but profound equation for happiness. Before I get to the various formulations, I’ll mention Naess’s philosophy is rooted in a Nordic concept called friluftsliv, which literally means “open-air living”. Friluftsliv is a way of life that embraces nature as a source of recreation, health, and spiritual nourishment. It encompasses everything from sailing and hiking to camping and fishing, as well as simply enjoying fresh air and scenery.",
       "More than just a hobby or an activity, friluftsliv is an attitude, a mindset which helps us appreciate the simple pleasures of life and cope with its challenges. (Naess, who coined the term “deep ecology”, thought it would also inspire us to protect the environment and live more sustainably.)",
-      "The simplest formulation is H = S / C, where H is happiness, S is self-realization, and C is consumption. This suggests happiness can be increased by reducing our dependence on material goods and technology, while increasing our connection with ourselves and nature. Less is More.",
-      "A second is H = P + (E x S). Here, happiness depends on personal characteristics (P), external conditions (E), and how well these match our goals or aspirations (S). In other words, happiness is not simply having good things happen to us, but also of how we relate to them and how they fit with our values and desires.",
-      "Later, Naess replaced “happiness” with “well-being”. Well-being or “human flourishing” is a better translation of eudaimonia (Aristotle called it the highest human good), and acknowledges how much “happiness”, at least in English, is unfortunately conflated with comfort and pleasure.",
-      "We too often choose comfort over happiness and happiness over fulfillment. Perhaps it’s choosing the known over unknown, familiar over unfamiliar. It seems a “safe bet”. So, in addition to Naess’ equations, I’ll add an inequality of my own: Comfort < Happiness < Fulfillment.",
-      "We think that enough comforts will add up to happiness. And enough happy moments will break us through to a fulfilling life. But the world’s wisdom traditions all tell us otherwise. Comfort can be bought. Happiness can be borrowed. Fulfillment must be built.",
+      "His equation—through evolution and translations—has a few variations. The simplest is:",
+      { equation: "H = S / C" },
+      "where H is happiness, S is self-realization, and C is consumption.",
+      "This suggests happiness can be increased by reducing our dependence on material goods and technology, while increasing our connection with ourselves and nature.",
+      "Less is More.",
+      { equation: "H = P + (E × S)" },
+      "Here, happiness (H) depends on personal characteristics (P), external conditions (E), and how well these match our goals or aspirations (S). In other words, happiness is not simply having good things happen to us, but also of how we relate to them and how they fit with our values and desires.",
+      "Later, Naess replaced “happiness” with “well-being”. Well-being or “human flourishing”:",
+      { points: [
+        "is a better translation of eudaimonia (Aristotle called it the highest human good)",
+        "acknowledges how much “happiness”, at least in English, is unfortunately conflated with comfort and pleasure.",
+      ] },
+      { equation: "W = G² / (Pᵦ + Pₘ)" },
+      "W is well-being, G is glow (passion, fervour), Pᵦ is bodily pains, and Pₘ is mental pains. In this formulation, well-being is proportional to the square of the level of glow.",
+      "We too often choose comfort over happiness and happiness over fulfillment. Perhaps it’s choosing the known over unknown, familiar over unfamiliar. It seems a “safe bet”.",
+      "So, in addition to Naess’ equations, I’ll add an inequality of my own:",
+      { equation: "Comfort < Happiness < Fulfillment" },
+      "We think that enough comforts will add up to happiness. And enough happy moments will break us through to a fulfilling life.",
+      "But the world’s wisdom traditions all tell us otherwise.",
+      "Comfort can be bought.",
+      "Happiness can be borrowed.",
+      "Fulfillment must be built.",
       "Sailing, like Naess’ beloved mountaineering, provides both the pains—and the glow to overcome them.",
     ],
   },
@@ -309,7 +324,6 @@ export const NOTES: Note[] = [
       true: "It is four kinds of knowing at once: know-that, know-how, know-as, know-by.",
     },
     domains: ["Epistemology", "Vervaeke"],
-    source: "https://bielski.notion.site/Lore-x-4-e448236a3a394e30956da034c0742073",
     body: [
       "What is “lore”? What does it mean to know something?",
       "There are four types of knowledge—with deep traditions and language behind them. Sailing combines all four. For each type of lore, this chart gives a simple definition, along with the contexts in which they are learned, the word root, and the alliterative term used by cognitive scientist / philosopher John Vervaeke.",
@@ -381,6 +395,10 @@ export const NOTES: Note[] = [
     },
     domains: ["Vocation", "Work"],
     source: "https://bielski.notion.site/The-Call-Callouses-of-the-Sea-818378f6193d4e0c97161ca32c07419f",
+    relatedLinks: [
+      { label: "The New York Times article", href: "https://www.nytimes.com/2022/12/06/business/economy/maritime-jobs-labor.html" },
+      { label: "My earlier version on LinkedIn", href: "https://www.linkedin.com/posts/bielski_if-there-is-a-male-malaise-with-work-could-activity-7005991776968658944-PcTd" },
+    ],
     body: [
       "While I’m rather cerebral (a book worm, I studied intellectual history, worked for think tanks, pursue a rich inner life…) I’ve come to see and feed my needs for physical adventure.",
       "The pandemic forced this — and led me to quadruple my time sailing, by snow birding to and fro Mexico’s Pacific coasts a few years and in 2022 taking on side gigs teaching sailing and coaching races.",

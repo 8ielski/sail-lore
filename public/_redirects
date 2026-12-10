@@ -1,3 +1,6 @@
+# The collection lives on the homepage; keep guessed collection URLs useful.
+/notes /#notes 302
+/notes/ /#notes 302
 # Preserve known Notion-style paths when sail-lore.com switches to Pages.
 # Article paths lead to the local article; other pages remain on Notion.
 # Exact source paths and bare page IDs are taken from lib/content.ts.

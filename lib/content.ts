@@ -471,7 +471,6 @@ export const NOTES: Note[] = [
 export const CONTACT = {
   heading: "Partnering? I’d love to talk.",
   services: ["Boat Sitting", "Deliveries", "Coaching", "Teaching"],
-  email: "stefan@sail-lore.com",
   social: [
     { label: "LinkedIn", href: "https://www.linkedin.com/company/sail-lore/" },
     { label: "Twitter", href: "https://twitter.com/stefanbielski" },

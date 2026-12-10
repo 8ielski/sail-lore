@@ -555,17 +555,8 @@ export function Connect() {
         <span className="sl-mono mb-8 text-paper/60">{CONTACT.services.join("  |  ")}</span>
         <h2 className="sl-h2 max-w-[14ch] text-paper">{CONTACT.heading}</h2>
 
-        <dl className="mt-10">
-          <div>
-            <dt className="sl-mono text-paper/60">Email</dt>
-            <dd className="mt-1 text-[15px] font-bold text-paper">
-              <a href={`mailto:${CONTACT.email}`} className="underline underline-offset-4">{CONTACT.email}</a>
-            </dd>
-          </div>
-        </dl>
-
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a href={`mailto:${CONTACT.email}`} className="inline-flex w-fit items-center gap-3 rounded-[12px] bg-paper px-6 py-3.5 text-[15px] text-ink">
+          <a href={CONTACT.social[0].href} className="inline-flex w-fit items-center gap-3 rounded-[12px] bg-paper px-6 py-3.5 text-[15px] text-ink">
             Get in touch <span aria-hidden>↗</span>
           </a>
           {CONTACT.social.map((s) => (

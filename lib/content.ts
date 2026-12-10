@@ -181,6 +181,7 @@ export type Note = {
   dek: string;
   domains: string[];
   body: (string | { equation: string } | { points: string[] })[];
+  afterTable?: (string | { equation: string } | { points: string[] })[];
   quote?: { text: string; who: string };
   table?: { head: string[]; rows: string[][] };
   draft?: boolean;
@@ -324,11 +325,22 @@ export const NOTES: Note[] = [
       true: "It is four kinds of knowing at once: know-that, know-how, know-as, know-by.",
     },
     domains: ["Epistemology", "Vervaeke"],
+    source: "https://bielski.notion.site/Lore-x-4-e448236a3a394e30956da034c0742073",
     body: [
       "What is “lore”? What does it mean to know something?",
       "There are four types of knowledge—with deep traditions and language behind them. Sailing combines all four. For each type of lore, this chart gives a simple definition, along with the contexts in which they are learned, the word root, and the alliterative term used by cognitive scientist / philosopher John Vervaeke.",
-      "For those who haven’t kept up with their ancient Greek, it helps to remember today’s derived terms: Epistemology, the philosophy branch dedicated to knowledge. Technology, the application of scientific knowledge for practical purposes. Noetic, of or relating to the intellect. Gnostic(ism), religious ideas oriented toward knowledge and understanding.",
-      "I may replace or augment gnosis with other Ancient Greek terms: phronesis, practical wisdom or intelligence; metis, accumulated wisdom — practical, experiential, tacit knowledge.",
+    ],
+    afterTable: [
+      "For those who haven’t kept up with their ancient Greek, it helps to remember today’s derived terms:",
+      { points: [
+        "Epistemology: the philosophy branch dedicated to knowledge",
+        "Technology: the application of scientific knowledge for practical purposes",
+        "Noetic: of, relating to, or based on the intellect",
+        "Gnostic(ism): religious ideas oriented toward knowledge and understanding",
+      ] },
+      "I may replace or augment gnosis with other Ancient Greek terms:",
+      "Phronesis is a term that refers to practical wisdom or intelligence.",
+      "Metis is accumulated wisdom: practical, experiential, tacit knowledge.",
     ],
     table: {
       head: ["Lore", "Learned", "Sailing example", "Greek", "Vervaeke"],

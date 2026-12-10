@@ -53,24 +53,10 @@ function NoteHead({ note, tone, display = false }: { note: Note; tone: Tone; dis
   );
 }
 
-/** Shared body: paragraphs, optional pull quote, optional table, source link. */
-function NoteBody({ note, tone }: { note: Note; tone: Tone }) {
-  const dark = tone === "dark";
-  const rule = dark ? "border-paper/15" : "border-ink/10";
+function NoteBlocks({ blocks, dark }: { blocks: Note["body"]; dark: boolean }) {
   return (
-    <div className={`mt-10 border-t ${rule} pt-8`}>
-      {note.figure && (
-        <figure className="mb-8 max-w-[42rem]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={note.figure.src} alt={note.figure.alt} width={note.figure.width ?? 900} height={note.figure.height ?? 676}
-               className="h-auto w-full rounded-[12px] bg-paper" />
-          <figcaption className={`mt-3 text-[14px] leading-[1.5] ${dark ? "text-paper/70" : "text-grey"}`}>
-            {note.figure.caption}
-          </figcaption>
-        </figure>
-      )}
       <div className={`space-y-5 ${dark ? "text-paper/85" : "text-ink"}`}>
-        {note.body.map((block, index) => {
+        {blocks.map((block, index) => {
           if (typeof block === "string") {
             return <p key={index} className="max-w-[68ch] text-[17px] leading-[1.62]">{block}</p>;
           }
@@ -88,6 +74,30 @@ function NoteBody({ note, tone }: { note: Note; tone: Tone }) {
           );
         })}
       </div>
+  );
+}
+
+/** Shared body: paragraphs, optional pull quote, optional table, source link. */
+function NoteBody({ note, tone }: { note: Note; tone: Tone }) {
+  const dark = tone === "dark";
+  const rule = dark ? "border-paper/15" : "border-ink/10";
+  const { step } = useNotesUI();
+  const index = NOTES.findIndex((entry) => entry.id === note.id);
+  const previous = NOTES[(index + NOTES.length - 1) % NOTES.length];
+  const next = NOTES[(index + 1) % NOTES.length];
+  return (
+    <div className={`mt-10 border-t ${rule} pt-8`}>
+      {note.figure && (
+        <figure className="mb-8 max-w-[42rem]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={note.figure.src} alt={note.figure.alt} width={note.figure.width ?? 900} height={note.figure.height ?? 676}
+               className="h-auto w-full rounded-[12px] bg-paper" />
+          <figcaption className={`mt-3 text-[14px] leading-[1.5] ${dark ? "text-paper/70" : "text-grey"}`}>
+            {note.figure.caption}
+          </figcaption>
+        </figure>
+      )}
+      <NoteBlocks blocks={note.body} dark={dark} />
 
       {note.quote && (
         <blockquote className={`mt-10 border-l-2 pl-6 ${dark ? "border-paper/30" : "border-ink/25"}`}>
@@ -132,6 +142,9 @@ function NoteBody({ note, tone }: { note: Note; tone: Tone }) {
         </div>
       )}
 
+      {note.afterTable && (
+        <div className="mt-8"><NoteBlocks blocks={note.afterTable} dark={dark} /></div>
+      )}
       {(note.relatedLinks || note.source) && (
         <ul className={`mt-9 space-y-3 text-[15px] ${dark ? "text-paper/70" : "text-grey"}`}>
           {note.relatedLinks?.map(({ href, label }) => (
@@ -148,6 +161,19 @@ function NoteBody({ note, tone }: { note: Note; tone: Tone }) {
           )}
         </ul>
       )}
+      <nav aria-label="Article navigation" className={`mt-10 grid gap-5 border-t pt-6 sm:grid-cols-2 ${rule} ${dark ? "text-paper" : "text-ink"}`}>
+        {[{ target: previous, direction: -1 as const, label: "Previous", arrow: "←" },
+          { target: next, direction: 1 as const, label: "Next", arrow: "→" }].map(({ target, direction, label, arrow }) => (
+          <a key={label} href={`/notes/${target.id}/`} onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            step(direction);
+          }} className={`rounded py-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 ${dark ? "focus-visible:outline-paper" : "focus-visible:outline-ink"}`}>
+            <span className="sl-mono block opacity-70">{arrow} {label}</span>
+            <span className="mt-1 block text-[16px]">{target.title}</span>
+          </a>
+        ))}
+      </nav>
       <SiteFooter dark={dark} className="mt-10" />
     </div>
   );
@@ -198,8 +224,12 @@ export function NoteOverlay() {
 
   // Move focus into the panel so Tab and screen readers land inside it.
   useEffect(() => {
-    if (isOverlay) panel.current?.focus();
-  }, [isOverlay, openId]);
+    if (isOverlay) {
+      panel.current?.focus();
+      panel.current?.querySelector("article")?.scrollTo(0, 0);
+      if (popup === "takeover") panel.current?.parentElement?.scrollTo(0, 0);
+    }
+  }, [isOverlay, openId, popup]);
 
   if (!isOverlay) return null;
   const note = NOTES.find((n) => n.id === openId);

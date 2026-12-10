@@ -41,4 +41,4 @@ To undo a published edit, ask Codex to revert its commit. This creates a new che
 
 Notion content is separate: changes to Notion do not automatically update this website, and changes here do not update the linked Notion pages. A CMS-style editing interface is still deferred.
 
-Article graphics: Happiness Equation and Yin-Yang use SVG files in `public/media/notes/`. Their `image` fields supply card thumbnails; `figure` supplies the article image, accessible description, and caption. The simplified browser-tab icon is `app/icon.svg`.
+Article graphics: Happiness Equation uses an SVG file in `public/media/notes/`. Their `image` fields supply card thumbnails; `figure` supplies the article image, accessible description, and caption. The simplified browser-tab icon is `app/icon.svg`.

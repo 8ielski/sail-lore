@@ -328,12 +328,6 @@ export const NOTES: Note[] = [
   },
   {
     id: "yin-yang",
-    image: "/media/notes/yin-yang.svg",
-    figure: {
-      src: "/media/notes/yin-yang.svg",
-      alt: "A navy-and-white yin-yang symbol: each half contains a circle of the other color.",
-      caption: "Work within play, and play within work.",
-    },
     glyph: "☯️",
     title: "Yin-Yang of Work & Play",
     dek: "Laborious play and ludic work both lead to flow. “Work hard, play hard” usually just means swinging between drudgery and debauchery.",

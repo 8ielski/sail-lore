@@ -164,6 +164,7 @@ export type Note = {
   id: string;
   /** e.g. "/media/notes/canvas.jpg" — falls back to the drawn sail when empty. */
   image?: string;
+  figure?: { src: string; alt: string; caption: string };
   /** The front door. Exactly one note should carry this; the hero card uses it. */
   featured?: boolean;
   /**
@@ -249,6 +250,12 @@ export const NOTES: Note[] = [
   },
   {
     id: "happiness-equation",
+    image: "/media/notes/happiness-equation.svg",
+    figure: {
+      src: "/media/notes/happiness-equation.svg",
+      alt: "Happiness equals self-realization divided by consumption.",
+      caption: "The simplest formulation discussed in this note: H = S / C.",
+    },
     glyph: "🧭",
     title: "Happiness Equation",
     dek: "Arne Naess divided self-realization by consumption. Comfort can be bought, happiness borrowed — fulfillment must be built.",
@@ -321,6 +328,12 @@ export const NOTES: Note[] = [
   },
   {
     id: "yin-yang",
+    image: "/media/notes/yin-yang.svg",
+    figure: {
+      src: "/media/notes/yin-yang.svg",
+      alt: "A navy-and-white yin-yang symbol: each half contains a circle of the other color.",
+      caption: "Work within play, and play within work.",
+    },
     glyph: "☯️",
     title: "Yin-Yang of Work & Play",
     dek: "Laborious play and ludic work both lead to flow. “Work hard, play hard” usually just means swinging between drudgery and debauchery.",
@@ -469,6 +482,7 @@ export const NOTES: Note[] = [
 ];
 
 export const CONTACT = {
+  href: "https://biel.ski/contact-stefan/?source=sail-lore",
   heading: "Partnering? I’d love to talk.",
   services: ["Boat Sitting", "Deliveries", "Coaching", "Teaching"],
   social: [

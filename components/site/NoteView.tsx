@@ -58,6 +58,16 @@ function NoteBody({ note, tone }: { note: Note; tone: Tone }) {
   const rule = dark ? "border-paper/15" : "border-ink/10";
   return (
     <div className={`mt-10 border-t ${rule} pt-8`}>
+      {note.figure && (
+        <figure className="mb-8 max-w-[42rem]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={note.figure.src} alt={note.figure.alt} width={900} height={676}
+               className="h-auto w-full rounded-[12px] bg-paper" />
+          <figcaption className={`mt-3 text-[14px] leading-[1.5] ${dark ? "text-paper/70" : "text-grey"}`}>
+            {note.figure.caption}
+          </figcaption>
+        </figure>
+      )}
       <div className={`space-y-5 ${dark ? "text-paper/85" : "text-ink"}`}>
         {note.body.map((t, i) => (
           <p key={i} className="max-w-[68ch] text-[17px] leading-[1.62]">{t}</p>

@@ -556,8 +556,8 @@ export function Connect() {
         <h2 className="sl-h2 max-w-[14ch] text-paper">{CONTACT.heading}</h2>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a href={CONTACT.social[0].href} className="inline-flex w-fit items-center gap-3 rounded-[12px] bg-paper px-6 py-3.5 text-[15px] text-ink">
-            Get in touch <span aria-hidden>↗</span>
+          <a href={CONTACT.href} className="inline-flex w-fit items-center gap-3 rounded-[12px] bg-paper px-6 py-3.5 text-[15px] text-ink">
+            Contact Stefan <span aria-hidden>↗</span>
           </a>
           {CONTACT.social.map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noreferrer"

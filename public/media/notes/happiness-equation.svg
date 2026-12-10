@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 676" role="img" aria-labelledby="title desc">
+<title id="title">Happiness equation</title><desc id="desc">Happiness equals self-realization divided by consumption.</desc>
+<rect width="900" height="676" fill="#fff"/>
+<g fill="#101E32" font-family="Inter, Arial, sans-serif" text-anchor="middle">
+<text x="450" y="175" font-size="24" letter-spacing="3">HAPPINESS EQUATION</text>
+<text x="220" y="367" font-size="72">H =</text>
+<text x="560" y="300" font-size="42">Self-realization</text>
+<path d="M340 338H780" stroke="#101E32" stroke-width="3"/>
+<text x="560" y="404" font-size="42">Consumption</text>
+<text x="450" y="535" font-size="25">H = S / C</text>
+</g></svg>
